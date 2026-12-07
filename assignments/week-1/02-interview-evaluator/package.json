@@ -1,0 +1,20 @@
+{
+  "name": "ai-interview-feedback-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.2",
+    "@langchain/google": "^0.2.18",
+    "dotenv": "^17.4.2",
+    "express": "^5.3.0",
+    "langchain": "^1.6.10"
+  }
+}
