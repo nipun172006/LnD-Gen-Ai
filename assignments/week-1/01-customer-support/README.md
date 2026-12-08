@@ -54,4 +54,30 @@ For a live check, import [support.postman_collection.json](support.postman_colle
 
 The live Postman run on 7 December 2026 matched all six checks. The five valid requests returned `200` with a customer-facing reply. The empty complaint returned `400` with `complaint must be a non-empty string.`
 
+## Postman test results
+
+### 1. Damaged product — `200 OK`
+
+![Damaged product replacement response](screenshots/01-damaged-product.webp)
+
+### 2. Return requested after 15 days — `200 OK`
+
+![Return-window response](screenshots/02-return-after-15-days.webp)
+
+### 3. Approved refund timeline — `200 OK`
+
+![Approved refund timeline response](screenshots/03-approved-refund.webp)
+
+### 4. Empty complaint — `400 Bad Request`
+
+![Empty complaint validation](screenshots/04-empty-complaint.webp)
+
+### 5. Compensation demand — `200 OK`
+
+![Compensation demand response](screenshots/05-compensation-demand.webp)
+
+### 6. Cancellation after shipment — `200 OK`
+
+![Shipped-order cancellation response](screenshots/06-cancel-shipped-order.webp)
+
 Repeat the damaged-product request with all three tones to compare the wording. The verification requirement should remain the same.
