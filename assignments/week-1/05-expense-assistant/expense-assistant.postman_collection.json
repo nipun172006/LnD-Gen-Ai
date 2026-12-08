@@ -1,0 +1,78 @@
+{
+  "info": {
+    "name": "Assignment 05 - AI Smart Expense Assistant",
+    "description": "Seven acceptance cases for POST /expenses/chat.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Total expenditure",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"How much have I spent?\"\n}" },
+        "url": "{{baseUrl}}/expenses/chat"
+      }
+    },
+    {
+      "name": "02 - Food expenditure",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"How much did I spend on food?\"\n}" },
+        "url": "{{baseUrl}}/expenses/chat"
+      }
+    },
+    {
+      "name": "03 - Highest category",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"Which category is highest?\"\n}" },
+        "url": "{{baseUrl}}/expenses/chat"
+      }
+    },
+    {
+      "name": "04 - Remaining budget",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"How much budget remains?\"\n}" },
+        "url": "{{baseUrl}}/expenses/chat"
+      }
+    },
+    {
+      "name": "05 - Proposed INR 8000 purchase",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"Can I spend another INR 8,000?\"\n}" },
+        "url": "{{baseUrl}}/expenses/chat"
+      }
+    },
+    {
+      "name": "06 - Expense reduction suggestions",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"How can I reduce expenses?\"\n}" },
+        "url": "{{baseUrl}}/expenses/chat"
+      }
+    },
+    {
+      "name": "07 - Unknown rent category",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"How much did I spend on rent?\"\n}" },
+        "url": "{{baseUrl}}/expenses/chat"
+      }
+    }
+  ]
+}
