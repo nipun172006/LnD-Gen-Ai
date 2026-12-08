@@ -1,0 +1,93 @@
+{
+  "info": {
+    "name": "Assignment 03 - Career Research Assistant",
+    "description": "Live acceptance cases for the grounded career research API. Search failure is covered by the automated test suite because it requires disabling an external service.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Frontend role with React skills",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Frontend Developer\",\n  \"currentSkills\": [\"HTML\", \"CSS\", \"JavaScript\", \"React\"],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/career/analyze"
+      }
+    },
+    {
+      "name": "Backend role with Node.js skills",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Backend Developer\",\n  \"currentSkills\": [\"JavaScript\", \"Node.js\", \"Express\", \"MongoDB\"],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/career/analyze"
+      }
+    },
+    {
+      "name": "AI Engineer with no AI skills",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"AI Engineer\",\n  \"currentSkills\": [],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/career/analyze"
+      }
+    },
+    {
+      "name": "Different target location",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Backend Developer\",\n  \"currentSkills\": [\"JavaScript\", \"Node.js\"],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"Singapore\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/career/analyze"
+      }
+    },
+    {
+      "name": "Missing target role",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"\",\n  \"currentSkills\": [\"JavaScript\"],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/career/analyze"
+      }
+    },
+    {
+      "name": "Invalid skills value",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Backend Developer\",\n  \"currentSkills\": \"JavaScript, Node.js\",\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/career/analyze"
+      }
+    }
+  ]
+}
