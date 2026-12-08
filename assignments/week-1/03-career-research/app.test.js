@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { LoggedTavilySearch } from './agent.js';
 import {
   createCareerHandler,
   extractFinalAgentText,
@@ -25,6 +26,30 @@ Project recommendations
 Build and deploy an API.
 Sources
 https://example.com/job`;
+
+test('Tavily searches are logged with the executed query', async () => {
+  const logs = [];
+  const search = new LoggedTavilySearch({
+    apiWrapper: {
+      rawResults: async ({ query }) => ({
+        query,
+        results: [{
+          title: 'Example job',
+          url: 'https://example.com/job',
+          content: 'Node.js and SQL are required.',
+        }],
+      }),
+    },
+    maxResults: 1,
+  }, (line) => logs.push(line));
+
+  const result = await search.invoke({ query: 'Backend Developer jobs in India' });
+
+  assert.equal(result.results[0].url, 'https://example.com/job');
+  assert.deepEqual(logs, [
+    '[tool:tavily_search] input={"query":"Backend Developer jobs in India"}',
+  ]);
+});
 
 async function invokeHandler(handler, body) {
   let status = 200;

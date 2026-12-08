@@ -129,6 +129,12 @@ For live testing, import [expense-assistant.postman_collection.json](expense-ass
 
 ![Unknown category response](<screenshots/Screenshot 2026-12-08 at 16.16.13.png>)
 
+## Tool execution evidence
+
+The terminal log confirms that the agent executed the deterministic expense tool before reporting the remaining budget.
+
+![Expense tool execution log](<screenshots/Screenshot 2026-12-08 at 17.58.24.png>)
+
 ## Project files
 
 ```text

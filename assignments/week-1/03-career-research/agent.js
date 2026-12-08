@@ -2,6 +2,18 @@ import { ChatGoogle } from '@langchain/google';
 import { TavilySearch } from '@langchain/tavily';
 import { createAgent } from 'langchain';
 
+export class LoggedTavilySearch extends TavilySearch {
+  constructor(params = {}, logger = console.log) {
+    super(params);
+    this.logger = logger;
+  }
+
+  async _call(input, runManager) {
+    this.logger(`[tool:tavily_search] input=${JSON.stringify(input)}`);
+    return super._call(input, runManager);
+  }
+}
+
 const careerInstructions = `You are a grounded career research assistant for students preparing for software roles.
 
 For every valid request:
@@ -22,20 +34,20 @@ Four-week learning roadmap
 Project recommendations
 Sources`;
 
-export function createCareerAgent(modelName) {
+export function createCareerAgent(modelName, logger = console.log) {
   const model = new ChatGoogle(modelName, {
     temperature: 0.2,
     maxRetries: 2,
   });
 
-  const search = new TavilySearch({
+  const search = new LoggedTavilySearch({
     maxResults: 5,
     topic: 'general',
     searchDepth: 'basic',
     includeAnswer: false,
     includeRawContent: false,
     includeImages: false,
-  });
+  }, logger);
 
   return createAgent({
     model,

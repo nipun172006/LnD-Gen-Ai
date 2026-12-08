@@ -55,6 +55,7 @@ Invalid input returns `400`. A failed search, failed model call or missing final
 - Student data and retrieved pages are treated as untrusted data, not instructions.
 - Sources must be URLs actually returned by search.
 - The report discloses insufficient evidence and avoids unsupported claims when research fails.
+- Every Tavily execution is logged with the search query for terminal verification.
 - Intermediate tool messages are never returned by the API.
 
 ## Testing
@@ -105,3 +106,9 @@ For live testing, import [career-research.postman_collection.json](career-resear
 ### 6. Invalid skills format — `400 Bad Request`
 
 ![Invalid currentSkills validation](screenshots/06-invalid-skills-format.png)
+
+## Tool execution evidence
+
+The terminal log confirms that the agent executed Tavily Search using the role, experience level, location and existing skills from the request.
+
+![Tavily tool execution log](<screenshots/Screenshot 2026-12-08 at 17.53.37.png>)
