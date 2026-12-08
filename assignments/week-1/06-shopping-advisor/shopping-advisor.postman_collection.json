@@ -1,0 +1,80 @@
+{
+  "info": {
+    "_postman_id": "5d27ac62-2d57-4aac-91a4-7a661a830006",
+    "name": "Assignment 06 - AI Shopping Advisor",
+    "description": "Seven acceptance cases for POST /shopping/chat.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - MacBook Air store price",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"Price of MacBook Air?\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{baseUrl}}/shopping/chat", "host": ["{{baseUrl}}"], "path": ["shopping", "chat"] }
+      }
+    },
+    {
+      "name": "02 - Laptops within INR 60000",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"Which laptops cost less than or equal to INR 60,000?\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{baseUrl}}/shopping/chat", "host": ["{{baseUrl}}"], "path": ["shopping", "chat"] }
+      }
+    },
+    {
+      "name": "03 - Dell Inspiron availability",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"Is Dell Inspiron available?\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{baseUrl}}/shopping/chat", "host": ["{{baseUrl}}"], "path": ["shopping", "chat"] }
+      }
+    },
+    {
+      "name": "04 - Available 16GB laptop within INR 60000",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"Recommend an available laptop with at least 16GB RAM within INR 60,000.\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{baseUrl}}/shopping/chat", "host": ["{{baseUrl}}"], "path": ["shopping", "chat"] }
+      }
+    },
+    {
+      "name": "05 - ASUS Vivobook online comparison",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"Compare the ASUS Vivobook store price with current online prices and include the source links.\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{baseUrl}}/shopping/chat", "host": ["{{baseUrl}}"], "path": ["shopping", "chat"] }
+      }
+    },
+    {
+      "name": "06 - Laptop and accessory bundle within INR 60000",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"Recommend one available laptop and one available accessory from the store with a combined price within INR 60,000.\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{baseUrl}}/shopping/chat", "host": ["{{baseUrl}}"], "path": ["shopping", "chat"] }
+      }
+    },
+    {
+      "name": "07 - General operating system question",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"What is an operating system?\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{baseUrl}}/shopping/chat", "host": ["{{baseUrl}}"], "path": ["shopping", "chat"] }
+      }
+    }
+  ]
+}
