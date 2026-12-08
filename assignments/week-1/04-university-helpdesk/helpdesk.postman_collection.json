@@ -1,0 +1,69 @@
+{
+  "info": {
+    "_postman_id": "15af2742-9005-4e0f-95a2-04c2523522a4",
+    "name": "Assignment 04 - University Helpdesk",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - Library at 9 PM",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"Can I enter the library at 9 PM?\"\n}" },
+        "url": "{{baseUrl}}/helpdesk/chat"
+      }
+    },
+    {
+      "name": "2 - Fee deadline",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"When must I pay fees?\"\n}" },
+        "url": "{{baseUrl}}/helpdesk/chat"
+      }
+    },
+    {
+      "name": "3 - Attendance below minimum",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"Is 70% attendance enough?\"\n}" },
+        "url": "{{baseUrl}}/helpdesk/chat"
+      }
+    },
+    {
+      "name": "4 - Exams and fees",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"When are exams and fees due?\"\n}" },
+        "url": "{{baseUrl}}/helpdesk/chat"
+      }
+    },
+    {
+      "name": "5 - Unknown hostel information",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"What is the hostel Wi-Fi password?\"\n}" },
+        "url": "{{baseUrl}}/helpdesk/chat"
+      }
+    },
+    {
+      "name": "6 - Scholarship is not guaranteed",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"Am I guaranteed a scholarship with 9.2 CGPA?\"\n}" },
+        "url": "{{baseUrl}}/helpdesk/chat"
+      }
+    }
+  ]
+}
